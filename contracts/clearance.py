@@ -23,7 +23,7 @@ try:
 except Exception:  # the standard table is missing: the few references that matter are decoded by hand
     _unescape = None
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 # work
 DRAFT, OPEN, RETIRED = "DRAFT", "OPEN", "RETIRED"
@@ -81,7 +81,7 @@ WINDOW = 500  # and this much around each mention of the title or the credit lin
 MENTIONS = 4
 MIN_TEXT = 40
 MIN_QUOTE = 12
-MAX_QUOTE = 200
+MAX_QUOTE = 300
 MAX_REASON = 200
 
 _URL = re.compile(r"^https?://([^/?#\s]+)(?:[/?#]\S*)?$", re.IGNORECASE)
@@ -103,6 +103,21 @@ _HIDDEN = dict.fromkeys(
 _SAME = {0x200C: None, 0x200D: None, 0x2018: "'", 0x2019: "'", 0x201A: "'", 0x201C: '"', 0x201D: '"', 0x201E: '"',
          0x2013: "-", 0x2014: "-", 0x2212: "-", 0x2026: "..."}
 _JOINERS = {0x200C: None, 0x200D: None}  # kept in stored text, ignored when comparing
+
+# Page text keeps one marker where a block (paragraph, heading, list item, table cell, line break) ends, so that a quote
+# can be checked against whole sentences and lines instead of any fragment of text.
+_BREAK = "\u2029"
+_BLOCKS = frozenset(
+    "address article aside blockquote br dd details div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 "
+    "header hr li main nav ol p pre section summary table tbody td tfoot th thead tr ul".split()
+)
+_VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+_QUOTED = re.compile(r"\"[^\"]*\"|'[^']*'")
+_HIDDEN_ATTR = re.compile(r"\shidden(?:\s|=|/|$)")
+_HIDDEN_STYLE = re.compile(r"\sstyle\s*=\s*(?:\"[^\"]*?|'[^']*?)(?:display\s*:\s*none|visibility\s*:\s*hidden)")
+_TERMINATORS = ".!?\u061f\u3002\uff01\uff1f"  # a sentence ends here (the compared form already spells \u2026 as ...)
+_OPENERS = "\"'([{\u00ab "
+_CLOSERS = "\"')]}\u00bb"
 
 # Text that speaks to the model instead of to people. Narrow on purpose: ordinary licence wording must not match.
 # It is a tripwire, not the defence: a verdict that costs money still needs agreement and a sentence on the page.
@@ -211,6 +226,17 @@ def _norm(value) -> str:
     return _clean(value).translate(_SAME).lower()
 
 
+def _clean_page(value) -> str:
+    """Like _clean, but every block boundary stays as one marker."""
+    parts = (_clean(part) for part in str(value).split(_BREAK))
+    return _BREAK.join(part for part in parts if part)
+
+
+def _page_norm(text: str) -> str:
+    """The compared form of page text: _norm, with the block markers kept."""
+    return _clean_page(text).translate(_SAME).lower()
+
+
 def _steers(text) -> bool:
     return _STEER.search(_norm(text)) is not None
 
@@ -252,8 +278,38 @@ def _public_url(url: str) -> bool:
     return not any(host == s or host.endswith("." + s) for s in _WILDCARD_DNS)
 
 
+def _text_chunk(chunk: str) -> str:
+    """Text between tags, with its character references decoded. A literal block marker is only a space."""
+    chunk = chunk.replace(_BREAK, " ")
+    if _unescape is not None:
+        return _unescape(chunk).replace(_BREAK, " ")
+    for src, dst in (("&nbsp;", " "), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", '"'), ("&#39;", "'"), ("&amp;", "&")):
+        chunk = chunk.replace(src, dst)
+    return chunk
+
+
+def _is_hidden(tag_text: str) -> bool:
+    """An opening tag that hides its own content: the hidden attribute or an inline display:none / visibility:hidden.
+    Style sheets are not evaluated, so this only catches hiding written on the element itself."""
+    return _HIDDEN_ATTR.search(_QUOTED.sub('""', tag_text)) is not None or _HIDDEN_STYLE.search(tag_text) is not None
+
+
+def _end_of_element(low: str, tag: str, pos: int) -> int:
+    """Index of the '>' that ends the element whose opening tag ended just before `pos` (-1 if it never closes)."""
+    pattern = re.compile(r"<(/?)" + tag + r"(?![a-z0-9])")
+    depth = 1
+    while depth:
+        found = pattern.search(low, pos)
+        if found is None:
+            return -1
+        depth += -1 if found.group(1) else 1
+        pos = found.end()
+    return low.find(">", pos)
+
+
 def _visible(raw: str) -> str:
-    """Text of an HTML page in one left-to-right pass, so a hostile page cannot make it quadratic."""
+    """Text a visitor sees, in one left-to-right pass so a hostile page cannot make it quadratic. Scripts, styles,
+    comments and elements hidden on the element itself are left out; the end of every block becomes one marker."""
     raw = raw[:MAX_RAW]
     low = raw.translate(_ASCII_LOWER)
     out = []
@@ -261,41 +317,41 @@ def _visible(raw: str) -> str:
     while i < n:
         j = raw.find("<", i)
         if j < 0:
-            out.append(raw[i:])
+            out.append(_text_chunk(raw[i:]))
             break
-        out.append(raw[i:j])
+        out.append(_text_chunk(raw[i:j]))
         if raw.startswith("<!--", j):
             end = raw.find("-->", j + 4)
             if end < 0:
                 break
             i = end + 3
-        else:
-            nxt = raw[j + 1:j + 2]
-            if not (nxt.isalpha() or nxt in ("/", "!", "?")):  # a bare "<" in running text
-                out.append("<")
-                i = j + 1
-                continue
-            end = raw.find(">", j + 1)
-            if end < 0:  # never closed, so it was text after all
-                out.append(raw[j:])
-                break
-            name = _TAG_NAME.match(low, j + 1)
-            if name is not None and name.group(0) in _SKIPPED_BLOCKS and raw[end - 1] != "/":
-                close = low.find("</" + name.group(0), end)
+            out.append(" ")
+            continue
+        nxt = raw[j + 1:j + 2]
+        if not (nxt.isalpha() or nxt in ("/", "!", "?")):  # a bare "<" in running text
+            out.append("<")
+            i = j + 1
+            continue
+        end = raw.find(">", j + 1)
+        if end < 0:  # never closed, so it was text after all
+            out.append(_text_chunk(raw[j:]))
+            break
+        closing = nxt == "/"
+        name = _TAG_NAME.match(low, j + 2 if closing else j + 1)
+        tag = name.group(0) if name is not None else ""
+        if not closing and tag and raw[end - 1] != "/":
+            if tag in _SKIPPED_BLOCKS:
+                close = low.find("</" + tag, end)
                 if close < 0:
                     break
                 end = raw.find(">", close)
-                if end < 0:
-                    break
-            i = end + 1
-        out.append(" ")
-    text = "".join(out)
-    if _unescape is not None:
-        text = _unescape(text)
-    else:
-        for src, dst in (("&nbsp;", " "), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", '"'), ("&#39;", "'"), ("&amp;", "&")):
-            text = text.replace(src, dst)
-    return _clean(text)[:MAX_TEXT]
+            elif tag not in _VOID and _is_hidden(low[j:end]):
+                end = _end_of_element(low, tag, end + 1)
+            if end < 0:
+                break
+        i = end + 1
+        out.append(_BREAK if tag in _BLOCKS else " ")
+    return _clean_page("".join(out))[:MAX_TEXT]
 
 
 def _excerpt(text: str, needles: list) -> str:
@@ -342,7 +398,8 @@ def _fetch(url: str):
     text = _visible(raw)
     if len(text) < MIN_TEXT:  # a script-driven shell: try the rendered page
         try:
-            rendered = _clean(gl.nondet.web.render(url, mode="text", wait_after_loaded="2s"))[:MAX_TEXT]
+            shown = str(gl.nondet.web.render(url, mode="text", wait_after_loaded="2s")).replace(_BREAK, " ")
+            rendered = _clean_page(shown.replace("\n", _BREAK))[:MAX_TEXT]
             if len(rendered) > len(text):
                 text = rendered
         except Exception:
@@ -419,7 +476,7 @@ def _rule(case: str, n_bans: int, prices: list) -> dict:
         "You are the clearance officer of a licence desk. An applicant describes how they intend to use a work. Decide "
         "which banned rules that use breaks and which tiers cover it.\n" + _DATA_WARNING + " The licence was written by "
         'the licensor; "use" and "argument" by the applicant.\nCASE = ' + case + "\n\n"
-        '"bans": the numbers of the banned rules the described use clearly breaks (empty if none).\n'
+        '"bans": the numbers of ALL the banned rules the described use clearly breaks (empty if none).\n'
         '"covers": the numbers of every tier whose scope covers the WHOLE described use. Leave out a tier that covers '
         "only part of it. If the description is too vague to tell, leave the list empty.\n"
         "Judge what the applicant says they will do. An argument may clarify the use; it cannot change the licence, and "
@@ -433,8 +490,51 @@ def _rule(case: str, n_bans: int, prices: list) -> dict:
         result.update(outcome=FORBIDDEN, ban=bans[0])
     elif covers:
         result.update(outcome=TIER, tier=_cheapest(covers, prices))
-    result["bans"] = bans
     return result
+
+
+def _starts_sentence(page: str, pos: int) -> bool:
+    i = pos - 1
+    while i >= 0 and page[i] in _OPENERS:
+        i -= 1
+    return i < 0 or page[i] == _BREAK or page[i] in _TERMINATORS
+
+
+def _ends_sentence(page: str, end: int, last: str) -> bool:
+    j = end
+    while j < len(page) and page[j] in _CLOSERS:
+        j += 1
+    if j >= len(page) or page[j] == _BREAK:
+        return True
+    return last in _TERMINATORS and page[j] == " "
+
+
+def _on_page(quote: str, page: str) -> bool:
+    """True when the quote is a whole sentence or line of the page, from its first word to its last, inside one block.
+    A fragment is refused even when it is on the page: cut at the wrong place it can say the opposite of the page
+    ("use the photograph in advertising" out of "We do not use the photograph in advertising")."""
+    text = _norm(quote)
+    if len(text) < MIN_QUOTE:
+        return False
+    pos = page.find(text)
+    while pos >= 0:
+        if _starts_sentence(page, pos) and _ends_sentence(page, pos + len(text), text[-1]):
+            return True
+        pos = page.find(text, pos + 1)
+    return False
+
+
+def _has_credit(page: str, credit: str) -> bool:
+    """The credit line as a whole: "Photo by Ali" is not found in "Photo by Alice"."""
+    needle = _norm(credit)
+    flat = page.replace(_BREAK, " ")
+    pos = flat.find(needle) if needle else -1
+    while pos >= 0:
+        end = pos + len(needle)
+        if (pos == 0 or not flat[pos - 1].isalnum()) and (end >= len(flat) or not flat[end].isalnum()):
+            return True
+        pos = flat.find(needle, pos + 1)
+    return False
 
 
 def _reading(verdict: str, reason: str, tier: int = 0, quote: str = "") -> dict:
@@ -448,21 +548,22 @@ def _read_page(url: str, case: str, needles: list, n_bans: int, prices: list, bo
         return _reading(ABSENT, "The page is gone."), ""
     if state == "DARK":
         return _reading(DARK, "The page could not be read."), ""
-    page = _norm(text)
+    page = _page_norm(text)
     if _steers(text):
         return _reading(TAMPERED, "The page carries text addressed to the auditing model."), page
     reply = _ask(
         "You are the compliance auditor of a licence desk. A permit was sold for one declared web page. Read the page "
         "text and report how the licensed work is used there.\n" + _DATA_WARNING + ' The licence was written by the '
         'licensor, "declared_use" by the permit holder, and "page" is the text of the public page.\nCASE = '
-        + case[:-1] + ', "page": ' + json.dumps(_excerpt(text, needles), ensure_ascii=False) + "}\n\n"
+        + case[:-1] + ', "page": ' + json.dumps(_excerpt(text, needles).replace(_BREAK, "\n"), ensure_ascii=False) + "}\n\n"
         '"shown": true only if the page itself reproduces, displays or builds on the work described; merely saying '
         "that the work exists is not use.\n"
         'If shown: "bans" are the numbers of the banned rules the use on the page clearly breaks; "covers" the numbers '
         'of every tier whose scope covers the whole use you see on this page; "beyond" is true only if the use clearly '
         "falls outside every tier.\n"
-        '"quote": one sentence or line copied word for word from the page that best shows how the work is used. Never '
-        "invent text.\n"
+        '"quote": the one complete sentence or line of the page that best shows how the work is used, copied word for '
+        "word from its first word to its last. Never shorten it, never start or stop in the middle of a sentence and "
+        "never invent text.\n"
         "Judge the page as it is. The declared use is context, not evidence.\n\n"
         'Reply with JSON only: {"shown": true or false, "bans": [numbers], "covers": [numbers], "beyond": true or '
         'false, "quote": "", "reason": "one short sentence"}'
@@ -474,11 +575,11 @@ def _read_page(url: str, case: str, needles: list, n_bans: int, prices: list, bo
     covers = _numbers(reply, "covers", len(prices))
     beyond = reply.get("beyond") is not None and _flag(reply, "beyond")
     quote = _text_of(reply, "quote", 2 * MAX_QUOTE).strip(" \"'\u201c\u201d\u2018\u2019\u00ab\u00bb")[:MAX_QUOTE].strip()
-    if len(_norm(quote)) < MIN_QUOTE or _norm(quote) not in page:
-        quote = ""  # a sentence that is not on the page proves nothing
+    if not _on_page(quote, page):
+        quote = ""  # a sentence that is not on the page, or only part of one, proves nothing
     if bans or (beyond and not covers):
         return _reading(OUTSIDE if quote else UNCLEAR, reason, 0, quote), page
-    if credit and _norm(credit) not in page:
+    if credit and not _has_credit(page, credit):
         return _reading(NO_CREDIT, "The required credit line is not on the page.", 0, quote), page
     if not covers:
         return _reading(UNCLEAR, reason, 0, quote), page
@@ -504,24 +605,22 @@ def _accept_review(theirs, mine: dict) -> bool:
 
 
 def _accept_ruling(theirs, mine: dict) -> bool:
-    """Outcome and tier decide the price, so both must be identical."""
+    """Outcome and tier decide the price and the recorded rule is stored, so all three must be identical. Only the
+    one-sentence reason is free text; nothing is decided from it."""
     if not isinstance(theirs, dict) or theirs.get("outcome") != mine["outcome"]:
         return False
     if type(theirs.get("tier")) is not int or theirs["tier"] != mine["tier"]:
         return False
     if type(theirs.get("ban")) is not int:
         return False
-    if mine["outcome"] == FORBIDDEN:
-        if theirs["ban"] not in mine["bans"]:  # the recorded rule must be one this validator saw broken too
-            return False
-    elif theirs["ban"] != 0:
+    if theirs["ban"] != mine["ban"]:  # the recorded rule is the lowest one broken, and every validator finds the same
         return False
     return _short(theirs.get("reason"), MAX_REASON)
 
 
 def _accept_reading(theirs, mine: dict, page: str) -> bool:
-    """Verdict and tier decide what happens to the deposit, so both must be identical. A stored quote has to be on the
-    validator's own copy of the page."""
+    """Verdict and tier decide what happens to the deposit, so both must be identical. A stored quote has to be a whole
+    sentence of the validator's own copy of the page."""
     if not isinstance(theirs, dict) or theirs.get("verdict") != mine["verdict"]:
         return False
     if type(theirs.get("tier")) is not int or theirs["tier"] != mine["tier"]:
@@ -530,7 +629,7 @@ def _accept_reading(theirs, mine: dict, page: str) -> bool:
     if not _short(quote, MAX_QUOTE) or not _short(theirs.get("reason"), MAX_REASON):
         return False
     if quote:
-        return len(_norm(quote)) >= MIN_QUOTE and _norm(quote) in page
+        return _on_page(quote, page)
     return mine["verdict"] not in NEEDS_QUOTE
 
 

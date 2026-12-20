@@ -90,10 +90,14 @@ the transaction is finalized). `solvency()` proves `total_in == total_out + cred
 
 Everything that moves money must be identical across validators; everything else is informational.
 
-- **Ruling**: outcome *and* tier must match exactly; the rule the leader cites must be one the validator also found
-  broken. The free-text reason is never compared and never used by later logic.
-- **Audit**: verdict *and* tier must match exactly. A quote stored by the leader must appear in the **validator's own copy
-  of the page**, so a leader cannot invent evidence. A violation without a verifiable quote degrades to `UNCLEAR`.
+- **Ruling**: outcome, tier *and the recorded rule* must match exactly. The recorded rule is the lowest-numbered banned
+  rule the use breaks and every validator works it out for itself, so no validator-compatible result can store a
+  different one. The free-text reason is never compared and never used by later logic.
+- **Audit**: verdict *and* tier must match exactly. A quote stored by the leader must be a **whole sentence or line of
+  the validator's own copy of the page**: it starts where a sentence starts, ends where it ends, and stays inside one
+  block (paragraph, heading, list item, table cell). A fragment is refused even when it is on the page, because cut in the
+  wrong place it can say the opposite ("use the photograph in advertising" out of "We do not use the photograph in
+  advertising"). A violation without such a quote degrades to `UNCLEAR`.
 - **Charter review**: only the `sound` boolean is compared.
 - **A failing leader is never accepted.** A model reply that is not the expected JSON raises, the validators disagree and
   another leader is tried; if nobody agrees the transaction is `UNDETERMINED` and **nothing changes**.
@@ -107,8 +111,10 @@ Everything that moves money must be identical across validators; everything else
 | Draw audits/rechecks until a model errs in your favour | only the holder rechecks a flagged permit, 3 times; strangers pay a stake for every clean audit; 60 s between audits |
 | Prompt injection in a use description, argument, licence text or page | text is JSON-encoded as data; a narrow tripwire refuses obvious injection at input and marks a page `TAMPERED`; and the two model-judged violations (`OVER_TIER`, `OUTSIDE`) **cannot exist without a quote verified on the page** (`NO_CREDIT` and `TAMPERED` are plain-code checks of the page text) |
 | Bury the use below the fold of a long page | pages up to 24,000 characters are read whole; longer ones at both ends and around every mention of the title and credit line |
-| Hide it in scripts, styles or comments | only visible text counts (a linear-time extractor: a hostile page cannot make it quadratic) |
+| Hide it in scripts, styles, comments or hidden elements | only visible text counts: scripts, styles, comments and elements hidden on the element itself (`hidden`, inline `display:none` / `visibility:hidden`, nested elements included) are dropped. A linear-time extractor: a hostile page cannot make it quadratic. Style sheets are not evaluated |
 | Typographic mismatch of a quote | quotes are compared after normalizing curly quotes, dashes, joiners and whitespace |
+| A quote that drops the negation of its sentence | a quote must be a whole sentence or line (see above); validators check it against their own copy |
+| Put the credit line inside a longer word or in a hidden element | the credit line is matched as a whole (`Photo by Ali` is not found in `Photo by Alice`) in text a visitor can see |
 | A trap licence (a tier that sells what a ban forbids) | the AI charter review refuses to open it; the same ban also makes that use `FORBIDDEN` at ruling time |
 | Take the page down to dodge | a deleted page (404/410) lifts a flag but counts as a cure; a permit has two cures, then the next violation forfeits at once |
 | Make the page unreadable | `DARK` never lifts a flag and never flags; `settle` needs no model |
@@ -198,16 +204,36 @@ transport against the real `genlayer-py 0.19.0` signatures.
 | Layer | What it does | Result |
 |---|---|---|
 | Release gate (`check.py`) | `genvm-lint` + load in the exact SDK + ABI generation | passes |
-| Unit/behaviour tests | 218 tests: every method, refusal reason, money flow, and "a refused call changes nothing" | pass |
-| Consensus tests | validators vs. forged leaders: wrong tier, wrong verdict, invented quote, failed leader, calldata round-trip | pass |
-| Fuzz (`./run.sh fuzz`) | random walks (any actor, call, time, model answer incl. broken ones); after every step the books balance, no illegal state move, refused calls change nothing | 150 walks, ~39,000 calls, no violation |
-| Mutation testing (`./run.sh mutate`) | 48 deliberately planted bugs, one at a time; each must make the suite fail | 48 of 48 caught |
+| Unit/behaviour tests | 262 tests: every method, refusal reason, money flow, and "a refused call changes nothing"; 44 are new in 1.1.0 (`tests/test_fidelity.py`: whole-sentence quotes, credit line, hidden elements, the recorded rule, normalization) | pass |
+| Consensus tests | validators vs. forged leaders: wrong tier, wrong verdict, invented or fragmentary quote, another recorded rule, failed leader, calldata round-trip | pass |
+| Fuzz (`./run.sh fuzz`) | random walks (any actor, call, time, model answer incl. broken ones); after every step the books balance, no illegal state move, refused calls change nothing | 1.1.0: 25 walks of 260 calls, no violation (the 150-walk run, ~39,000 calls, was on 1.0.0) |
+| Mutation testing (`./run.sh mutate`) | 55 deliberately planted bugs, one at a time; each must make the suite fail | 1.1.0: the 13 mutants around the changed code (page extraction, quotes, credit line, recorded rule, verdict) are 13 of 13 caught; the other 42 were last run on 1.0.0 (48 of 48 then). Run `./run.sh mutate` for all |
+| Live run on Studionet | `./run.sh e2e` against the deployed 1.1.0 contract with the real models and the public page https://www.iana.org/help/example-domains (report: `reports/e2e-studionet-20261219-192457.md`) | 117 of 117 checks |
 | Live script rehearsal | the same `e2e.py` against an in-process chain running the real contract: sensible model, random models with failing validators (10 + 25 seeds), 16 planted contract bugs the script must notice | 117 of 117 checks; every planted bug detected |
 | Adapter tests | fake JSON-RPC node, synthetic receipts, real client signatures | pass |
 
 **Not yet done: the run on the real Studionet.** The environment this was built in cannot reach `studio.genlayer.com`.
 Run `./run.sh e2e` and commit the report; if a *reading* differs from the sensible one that is model behaviour to look
 at, a failed *check* is a bug worth a report.
+
+## Review against known rejection patterns (version 1.1.0)
+
+Reviews of other Intelligent Contracts were rejected for validator-compatible results that differ in what is stored or
+paid. This table is my own reading of this contract against each pattern, not a steward's verdict.
+
+| Pattern | Here |
+|---|---|
+| A stored fragment omits a negation and a later step trusts it (*hearsay*) | The only stored model text is display evidence: the quote, the note and the ruling reason. No later call reads them: `true_up`, `settle`, `release` and every recheck use the flag, the tier and a fresh reading of the page. Since 1.1.0 a quote must also be a whole sentence or line, so the evidence cannot drop a negation either |
+| Normalization changes meaning, equal-looking forms are merged (*unison*) | The compared form only maps typographic quotes and dashes, drops zero-width joiners and lowercases; it keeps `-`, `<`, `>`, digits and every letter. It is used to detect duplicate tiers and bans and to match quotes and the credit line; it is never stored. No model answer is a number that moves money |
+| A tolerance in validation, a raw value in the payout (*touchstone*) | No tolerance anywhere: outcome, tier, verdict and the recorded rule are compared exactly, and every transfer is computed from them |
+| A declared value instead of the real one; content that goes offline (*gadfly*) | Lengths are measured on the cleaned text that is stored. The page is not pinned on purpose (a permit is a promise about a live page); a page that disappears is `ABSENT` (counts as a cure, two at most) or `DARK` (never flags, never cures), and the deposit then only follows a flag that a reading with a quote produced |
+| A stored label that validation does not bind (*redline*) | The recorded ban was only checked to be one the validator also found broken. Since 1.1.0 it is the lowest broken rule and must match exactly |
+| Validators approve conflicting results (*backstop*) | A failing leader is never accepted, and everything that decides a state or a transfer is compared exactly |
+
+What this does not cover: a page that serves different text to different fetches can keep validators from agreeing, in
+which case nothing changes and the audit can be retried; and a licensor who audits a permit again and again pays the
+stake each time but wins most of a forfeited deposit if a flag ever sticks. A stake that grows with the deposit would
+close that; it is not part of 1.1.0.
 
 ## Studio v0.123 / GenVM v0.4 notes
 
@@ -233,10 +259,25 @@ at, a failed *check* is a bug worth a report.
 - **Model variance.** Borderline wording can flip a ruling. Write precise tiers; the charter review and the appeal exist for
   this. When validators cannot agree the transaction is undetermined and can simply be retried.
 - **The injection tripwire is narrow on purpose** (ordinary licence wording must not trip it). It is not the defence; the
-  quote-on-the-page requirement is.
+  whole-sentence-on-the-page requirement is.
+- **Hidden text is judged on the element only.** `hidden` and inline `display:none` / `visibility:hidden` are caught;
+  hiding through a style sheet or a script is not, because the auditor does not render the page's CSS.
+- **Long sentences cannot be quoted.** A quote is at most 300 characters; a sentence longer than that proves nothing, and
+  a violation that only that sentence shows reads as `UNCLEAR`.
 - **Terms are immutable.** To change a licence, retire it and open a new one.
 - **Not legal enforcement.** The permit is an on-chain record and the deposit is the only enforcement.
 - Testnet code: unaudited, no real value.
+
+## Deployment and frontend
+
+The multi-page site in [`frontend/`](frontend/) (registry, licensor and applicant desks, permits, credit, solvency
+ledger, documentation, EIP-6963 wallet connect with a switch-to-Studionet prompt, video walkthrough) talks to the
+contract at the address in `frontend/src/config.js`: `cd frontend && npm install && npm run dev`.
+
+**Deployment.** Version 1.1.0 is deployed on Studionet at
+[`0x399cbe15e18365927fd1E49C5A1d6dBcA89506F1`](https://explorer-studio.genlayer.com/address/0x399cbe15e18365927fd1E49C5A1d6dBcA89506F1)
+(chain id 61999) and the live end-to-end run in `reports/` was made against it. To deploy another copy run `./run.sh deploy`,
+which records the address in `deployment.json`, and put it in `frontend/src/config.js` (`CONTRACT_ADDRESS`).
 
 ## Layout
 
@@ -247,6 +288,7 @@ scripts/check.py            release gate        scripts/mutate.py   mutation tes
 scripts/chain.py            Studionet adapter   scripts/e2e.py      live end-to-end run
 scripts/deploy.py           deployment          scripts/keys.py     test accounts
 tests/                      offline suite; tests/simchain.py is the in-process chain used to rehearse e2e.py
+frontend/                   the multi-page site (React, EIP-6963 wallet), docs and walkthrough video
 reports/                    committed live-run reports
 run.sh                      one entry point for all of the above
 ```

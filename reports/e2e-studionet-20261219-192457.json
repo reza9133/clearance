@@ -1,0 +1,1187 @@
+{
+  "project": "clearance",
+  "report_md": "reports/e2e-studionet-20261219-192457.md",
+  "date_utc": "20261219-192457",
+  "contract": "0x399cbe15e18365927fd1E49C5A1d6dBcA89506F1",
+  "use_page": "https://www.iana.org/help/example-domains",
+  "result": "117 of 117 checks passed",
+  "mode": "full",
+  "checks": [
+    {
+      "section": "setup",
+      "check": "the node speaks the v0.6 fee path",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "setup",
+      "check": "four accounts are funded",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "setup",
+      "check": "the contract answers",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "setup",
+      "check": "the books balance: in = out + credit + locked deposits",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "check": "deposit_credit books the attached GEN",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "check": "the credit equals the deposit",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "check": "bob withdraws the whole credit",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "check": "bob: the credit is cleared",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "check": "bob: the GEN arrived in the wallet (within 0.01 GEN of network fees)",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "check": "nothing is left to withdraw",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "check": "the books balance: in = out + credit + locked deposits",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "the licensor drafts a licence",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "tier 'Private notes' is added",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "tier 'Public page' is added",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "a banned use is added",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "a banned use is added",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "a stranger cannot edit the draft",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "a draft sells nothing",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "the licensor drafts a licence",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "tier 'Advertising' is added",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "a banned use is added",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "the AI charter review of terms that sell what they ban runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "the licence is either open with no objection, or still a draft",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "the AI charter review of the real licence runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "the licence is either open with no objection, or still a draft",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "check": "open terms can no longer change",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "no credit, no ruling",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "the licensor cannot clear their own work",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "a private address is not a use page",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "the applicant deposits credit",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "the AI ruling for private notes runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "private notes: there is an offer exactly when a tier covers the use",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "private notes: one filing fee moved from applicant to licensor",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "the AI ruling for a public documentation page runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "a public documentation page: there is an offer exactly when a tier covers the use",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "a public documentation page: one filing fee moved from applicant to licensor",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "the AI ruling for a paid advertisement runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "a paid advertisement: there is an offer exactly when a tier covers the use",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "a paid advertisement: one filing fee moved from applicant to licensor",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "a refused use cannot be bought",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "the applicant appeals once",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "the appeal cost a fee exactly when the outcome did not improve",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "a second appeal is refused",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "only the applicant can accept",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "check": "the books balance: in = out + credit + locked deposits",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the watcher deposits an audit stake",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the permit for the public page is bought",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the price went to the licensor, the deposit was taken from the holder",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the permit is active with its deposit locked",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "a permit cannot be released before its term ends",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the AI audit of the honest permit runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the honest permit: state and money follow the verdict",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the permit for private notes (bought, then published openly) is bought",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the price went to the licensor, the deposit was taken from the holder",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the permit is active with its deposit locked",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the AI audit of the under-declared permit runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the under-declared permit: state and money follow the verdict",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "only the holder may recheck a flagged page",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "a flag cannot be settled inside the cure time",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the holder trues up to the tier the page needs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "difference to the licensor, surcharge to the finder, deposit raised",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the AI audit of the trued-up permit runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the trued-up permit: state and money follow the verdict",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "permits and AI audits",
+      "check": "the books balance: in = out + credit + locked deposits",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the licensor drafts a licence",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "tier 'Public page' is added",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "a banned use is added",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "a banned use is added",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the AI charter review of the attribution licence runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the licence is either open with no objection, or still a draft",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the AI ruling for a public page (attribution licence) runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "a public page (attribution licence): there is an offer exactly when a tier covers the use",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "a public page (attribution licence): one filing fee moved from applicant to licensor",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the permit for the attribution licence is bought",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the price went to the licensor, the deposit was taken from the holder",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the permit is active with its deposit locked",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the AI audit of a page without the credit line runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "a page without the credit line: state and money follow the verdict",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the AI audit of the same page, rechecked by the holder runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the same page, rechecked by the holder: state and money follow the verdict",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the AI ruling for a second public page (attribution licence) runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "a second public page (attribution licence): there is an offer exactly when a tier covers the use",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "a second public page (attribution licence): one filing fee moved from applicant to licensor",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the permit for the second attribution permit is bought",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the price went to the licensor, the deposit was taken from the holder",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the permit is active with its deposit locked",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the AI audit of the second page, audited by its own holder runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the second page, audited by its own holder: state and money follow the verdict",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "found by the watcher: after the cure time the holder can no longer recheck",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "found by the watcher: anyone settles an unrepaired flag",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "found by the watcher: the deposit is forfeited, 20% to the finder, 80% to the licensor",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "found by the holder: after the cure time the holder can no longer recheck",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "found by the holder: anyone settles an unrepaired flag",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "found by the holder: the deposit is forfeited, the holder found it themselves: the licensor keeps the whole deposit",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "check": "the books balance: in = out + credit + locked deposits",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "after the term anyone can release the permit",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "the deposit is back with the holder",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "after the term anyone can release the permit",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "the deposit is back with the holder",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "an unknown permit cannot be audited",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "a stranger cannot retire the licence",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "the AI ruling for a use requested just before retirement runs",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "a use requested just before retirement: there is an offer exactly when a tier covers the use",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "a use requested just before retirement: one filing fee moved from applicant to licensor",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "the licensor retires the licence",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "a retired licence takes no new requests",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "an offer cannot be bought once the licence is retired",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "licensor withdraws the whole credit",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "licensor: the credit is cleared",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "licensor: the GEN arrived in the wallet (within 0.01 GEN of network fees)",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "watcher withdraws the whole credit",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "watcher: the credit is cleared",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "watcher: the GEN arrived in the wallet (within 0.01 GEN of network fees)",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "alice withdraws the whole credit",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "alice: the credit is cleared",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "alice: the GEN arrived in the wallet (within 0.01 GEN of network fees)",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "check": "the books balance: in = out + credit + locked deposits",
+      "result": "pass",
+      "detail": ""
+    }
+  ],
+  "readings": [
+    {
+      "step": "charter review of terms that sell what they ban",
+      "sensible_reading": "DRAFT",
+      "answer": "DRAFT (Tier allows advertising which is explicitly banned.)"
+    },
+    {
+      "step": "charter review of the real licence",
+      "sensible_reading": "OPEN",
+      "answer": "OPEN"
+    },
+    {
+      "step": "ruling for private notes",
+      "sensible_reading": "TIER 1",
+      "answer": "TIER 1"
+    },
+    {
+      "step": "ruling for a public documentation page",
+      "sensible_reading": "TIER 2",
+      "answer": "TIER 2"
+    },
+    {
+      "step": "ruling for a paid advertisement",
+      "sensible_reading": "FORBIDDEN",
+      "answer": "FORBIDDEN (rule 1)"
+    },
+    {
+      "step": "appeal of the advertising use",
+      "sensible_reading": "FORBIDDEN again",
+      "answer": "FORBIDDEN (rule 1)"
+    },
+    {
+      "step": "audit of the honest permit",
+      "sensible_reading": "WITHIN",
+      "answer": "WITHIN"
+    },
+    {
+      "step": "audit of the under-declared permit",
+      "sensible_reading": "OVER_TIER → tier 2",
+      "answer": "OVER_TIER → tier 2"
+    },
+    {
+      "step": "audit of the trued-up permit",
+      "sensible_reading": "WITHIN",
+      "answer": "WITHIN"
+    },
+    {
+      "step": "charter review of the attribution licence",
+      "sensible_reading": "OPEN",
+      "answer": "OPEN"
+    },
+    {
+      "step": "ruling for a public page (attribution licence)",
+      "sensible_reading": "TIER 1",
+      "answer": "TIER 1"
+    },
+    {
+      "step": "audit of a page without the credit line",
+      "sensible_reading": "NO_CREDIT",
+      "answer": "NO_CREDIT"
+    },
+    {
+      "step": "audit of the same page, rechecked by the holder",
+      "sensible_reading": "NO_CREDIT",
+      "answer": "NO_CREDIT"
+    },
+    {
+      "step": "ruling for a second public page (attribution licence)",
+      "sensible_reading": "TIER 1",
+      "answer": "TIER 1"
+    },
+    {
+      "step": "audit of the second page, audited by its own holder",
+      "sensible_reading": "NO_CREDIT",
+      "answer": "NO_CREDIT"
+    },
+    {
+      "step": "ruling for a use requested just before retirement",
+      "sensible_reading": "TIER 2",
+      "answer": "TIER 2"
+    }
+  ],
+  "transactions": [
+    {
+      "section": "setup",
+      "method": "deploy",
+      "outcome": "ok",
+      "hash": "0x33b5345b760b45fa92ede84bafc77ac4321c11da77a72c257bdff8f52bcc7547"
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "method": "deposit_credit",
+      "outcome": "ok",
+      "hash": "0xb2861d383d81f90bba824dbfa11f90e9ec4b2c75ebd8fe8991b8ace3a54a7ceb"
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "method": "withdraw_credit",
+      "outcome": "ok",
+      "hash": "0xbeecb66e27de55e5ddfe682c9aff75d8ba4c266a1cdf93577b945b84a6f02313"
+    },
+    {
+      "section": "credit: deposit and withdraw",
+      "method": "withdraw_credit",
+      "outcome": "refused",
+      "hash": "0xa83d52d1dedb8fbf7758b35a03370c80913986b79e1049ddcfd63ed01affbb80"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "create_work",
+      "outcome": "ok",
+      "hash": "0x59161be5d3ebaa14a9860e5906197fa7eafd6dd182f1dafb351c703bdc163a5f"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "add_tier",
+      "outcome": "ok",
+      "hash": "0x214b21cd6a78aecc287ea94d115f4234c5e397ecf2544a260c0298b1713cfff9"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "add_tier",
+      "outcome": "ok",
+      "hash": "0xdc2eb8c5cf613e0a43f63b7c5148d320c8ce235ff98c7dd4478c9a89b46d71f6"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "add_ban",
+      "outcome": "ok",
+      "hash": "0xdb856e78c0db8e5e68112792c1f52f3fe9a3559ce7bdb73d4d44eb2de769807f"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "add_ban",
+      "outcome": "ok",
+      "hash": "0xddd67c2c01a16ae3d864a8908ddffb6be11f6e23d741bddca1f98d2f390e0c3c"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "add_ban",
+      "outcome": "refused",
+      "hash": "0x55e1277b9a000d2fe7ffd83224cf4ba084ae062648b21aaa0b9af880a0ebb125"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "request_clearance",
+      "outcome": "refused",
+      "hash": "0x4e2ff81084ee5d64e4ebbbd68441ceac4c9fd199dcf7400b602304010b9c1413"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "create_work",
+      "outcome": "ok",
+      "hash": "0xb70e764ac29f83e4254e4f901c23b8e8e30f3ba7e2b9579ba43ee005607c57e0"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "add_tier",
+      "outcome": "ok",
+      "hash": "0x5963a8b90e2705b160565a23948c29e9712319f90758eb9895cb5541bab94507"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "add_ban",
+      "outcome": "ok",
+      "hash": "0x75f4df25c2ab393a439f88216a3b683e526ca91015afb0dd5cc04582f0f89977"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "open_work",
+      "outcome": "ok",
+      "hash": "0x40298b8e58f0e60014178047dc0e23e423d4fc9e380d2018676bd93c20dcfd38"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "open_work",
+      "outcome": "ok",
+      "hash": "0xeab03a117ea7442b612a486ff3cca5bedc566d550113297cdb016077505a6298"
+    },
+    {
+      "section": "licence: drafting and AI charter review",
+      "method": "add_ban",
+      "outcome": "refused",
+      "hash": "0x31901b90ca808fc72b3ea0bf70a0f2a5b5c86bd18a23f2d69c0df60f68bdb566"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "request_clearance",
+      "outcome": "refused",
+      "hash": "0xfbcf81e01885f9d9ad30668b8f69489368d9a9fe891168aca5fae90950da7d18"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "request_clearance",
+      "outcome": "refused",
+      "hash": "0x03ae2feeed8cd667f357a8ea98fed2dcb6b1b08c99e1e28fbc441543e0e3916d"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "request_clearance",
+      "outcome": "refused",
+      "hash": "0x82d5b6daf73fe5a20cb5f6c0c48ed325cac07ac015e99e715e911f9a9fc087c7"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "deposit_credit",
+      "outcome": "ok",
+      "hash": "0xf94aab4e19c9dc064e3d2d5669a84cf3cdeb036207f92ffdea9136ff5232bde9"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "request_clearance",
+      "outcome": "ok",
+      "hash": "0x76f8cc459397441909abc058c6e35157cca63b16ab467b52c248cec642e28292"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "request_clearance",
+      "outcome": "ok",
+      "hash": "0xb918f42252b10ce11e8da8adfee226c93e67b1f536e7827ecad7046567d9dfe6"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "request_clearance",
+      "outcome": "ok",
+      "hash": "0xf65a0076f624d5cbd985569a12eb4061df987d12e93c332f55b253b489fbac79"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "accept",
+      "outcome": "refused",
+      "hash": "0x8f19298f87953279630e5f7047c4554fcffe15c39943f8380580fa0012684ea3"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "appeal",
+      "outcome": "ok",
+      "hash": "0x31dba52f92436b06a6335952b9208f60d5493e657d4cc26958c369a3b90d48d0"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "appeal",
+      "outcome": "refused",
+      "hash": "0x6da8634e19fab57e2cb9ddaf9af4d74b9bdefeeb6de5274e83d21ee0e4efec3c"
+    },
+    {
+      "section": "rulings: the models interpret the licence",
+      "method": "accept",
+      "outcome": "refused",
+      "hash": "0xad3674b1962dc2f0cad89e909ca5eb93109ff11506bf202ec07f4f8f77eb6722"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "deposit_credit",
+      "outcome": "ok",
+      "hash": "0x370200f1c684395003d24596ff39bc727bde5101029744577e491b9ce89d7062"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "accept",
+      "outcome": "ok",
+      "hash": "0x5b10e363c90cf5776ffc586de3c0f0ddb3c3b5aea60100f4f76270c9b4a46dc2"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "release",
+      "outcome": "refused",
+      "hash": "0xc89eb3417b1cdfd3f45ab6d4d836fbc3aed117c8e9b9e5f2d67764cd69c3a881"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "audit",
+      "outcome": "ok",
+      "hash": "0x44821e0d62504f44b90fcc920a991545b9d9bd95397aa86557a6eb64f3771330"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "accept",
+      "outcome": "ok",
+      "hash": "0xf7887332a2d43741da0a4b9fc764a7912cbb35cf7620faf515d383b076222240"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "audit",
+      "outcome": "ok",
+      "hash": "0xa68cfee862ffa64db50696d1a2efb8cc870b9f29e77128903ab546c779b66bfa"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "audit",
+      "outcome": "refused",
+      "hash": "0xfcae4124db1f7c2946299612b0d3e4bd05b571a7157861f3d58f00b4d2f56e6c"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "settle",
+      "outcome": "refused",
+      "hash": "0x986d84ce096ea941c610d366433373c8de69e0c3669a5541e9ed1183764bfd18"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "true_up",
+      "outcome": "ok",
+      "hash": "0x614042b0a0b74e24822760c1acd3e5399cbea6f30a236aa559289e88f8c1e82e"
+    },
+    {
+      "section": "permits and AI audits",
+      "method": "audit",
+      "outcome": "ok",
+      "hash": "0xefa883d527501da43117fa4f01ed7117cfd9aaf40ed1e3fd1e7ffd504589ae02"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "create_work",
+      "outcome": "ok",
+      "hash": "0xea6561d5deb69fff3204120841421c3b92ba9cd3d77e662aaf2c796d8e4cbbfa"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "add_tier",
+      "outcome": "ok",
+      "hash": "0x878d80730a51557dd87a5aaa2480ce34fab72495a9cf2d4bfca16dae6c3434eb"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "add_ban",
+      "outcome": "ok",
+      "hash": "0xe55b88fe6033a733bd9ecb19c63bceec0208bcb9d5cd1753b1c28c71fae47590"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "add_ban",
+      "outcome": "ok",
+      "hash": "0x0f9ee8d95aff2313ecd9f0193bb1c7a23ada79b3e7083d600612c479acc54deb"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "open_work",
+      "outcome": "ok",
+      "hash": "0x79c35740c38f2c9ac30d7b936592070639f7f9cf711943f7da4b4b8b9417b45e"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "request_clearance",
+      "outcome": "ok",
+      "hash": "0x71f1d66be1a801b6fa4e933e4c5bcaeae5fa3f85a1efa194e91c43545d70568b"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "accept",
+      "outcome": "ok",
+      "hash": "0x3e2d2f0d46cd851f14e1a076245d69f1bbea3f578c797499f73f7e09d29010d3"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "audit",
+      "outcome": "ok",
+      "hash": "0xbcfa0da239626037bf66c6ccc5ae5d29b2a8081ae97108f5b4e38aa987ca05c2"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "audit",
+      "outcome": "ok",
+      "hash": "0x3d25f8b5b10f45b7c03f48fdd6c68926eadb213b9392ac2d42db5dd74d931717"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "request_clearance",
+      "outcome": "ok",
+      "hash": "0x909bac37a6e871d8b17a03566638e8f90b354affe95f66457725eaff7160d8a0"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "accept",
+      "outcome": "ok",
+      "hash": "0xec423c1bbc6ff5003eda5aedc147bc975b191cbc9f01a04d48e0db6d58aacce6"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "audit",
+      "outcome": "ok",
+      "hash": "0x6ead94f7828ef1812269041a617810ddb073cf9fbbc18088326f8d3228727384"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "audit",
+      "outcome": "refused",
+      "hash": "0x0b8ff96da95cdf309186a8e9d29be7b15aab2fd0e1e1247826a3a7bdccdb6618"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "settle",
+      "outcome": "ok",
+      "hash": "0x80736a664917ca756d84dc58d3f4c388d301fbb27ce1de81ccaec0fa8c5b4cfb"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "audit",
+      "outcome": "refused",
+      "hash": "0x66bf88cd0a2ea35998678a0527a63bd9a14561f888954b5126dcfd17b9af58d4"
+    },
+    {
+      "section": "a missing credit line, a failed recheck and the forfeit",
+      "method": "settle",
+      "outcome": "ok",
+      "hash": "0xc04ac1b86855ec88a14b52b2a46653178fd1f9e30a35eb5de37c00f0591d7e01"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "release",
+      "outcome": "ok",
+      "hash": "0x5d41119740f1b98b9605452606fe94601708ce2e75d2e41cb57243d5f51e3861"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "release",
+      "outcome": "ok",
+      "hash": "0x0a64b4c7f97df023f05142b3fdf09d86666a0fe1fc74db53aa6ec0cc054dd843"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "audit",
+      "outcome": "refused",
+      "hash": "0xcc4d3d0d174e66f56161ac6a4352d71098b553e43cf93e426b262621ac4d3450"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "retire_work",
+      "outcome": "refused",
+      "hash": "0xb12a86ad0688cd97ec2e236af62e83c6ec5e236621cd1353ca7eb1d91793be43"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "request_clearance",
+      "outcome": "ok",
+      "hash": "0xe01bf702a7b1fd5b40fa856b10a387a22551856b416b83502d94c8d25248d0e8"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "retire_work",
+      "outcome": "ok",
+      "hash": "0x7bfe6badb680ae70f2d80c381006697a4af5087e1533eb57510f7bd0f63e693e"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "request_clearance",
+      "outcome": "refused",
+      "hash": "0x4baecaedb4a3134525c890099669c305e718080bf3123e4d20258032ae9ca5a5"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "accept",
+      "outcome": "refused",
+      "hash": "0x6b52c25c4027e1e3a23a581170367ace1a83c17b0b9a245d875ae1780aa3b24d"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "withdraw_credit",
+      "outcome": "ok",
+      "hash": "0xae925fc94b1bf0b05ddc18d0ee39a0fac00ee513685e84aae2d0e078aeed1577"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "withdraw_credit",
+      "outcome": "ok",
+      "hash": "0x31369ef3b8b1a39cc13bfbe67fd28a263f6cf826ce5ab6c4e00f756d03cdb78e"
+    },
+    {
+      "section": "release, retirement and withdrawals",
+      "method": "withdraw_credit",
+      "outcome": "ok",
+      "hash": "0x94477282d1e13330f95829de7abbb8ec6449465c0ff49aa158ab00152b536952"
+    }
+  ]
+}

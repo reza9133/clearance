@@ -1,0 +1,62 @@
+[
+ {
+  "t": 0,
+  "title": "Welcome to Clearance",
+  "text": "A licence office that reads the page: terms in plain language, rulings by validator consensus, money held by the contract."
+ },
+ {
+  "t": 13.0,
+  "title": "Connect a wallet",
+  "text": "The site discovers every installed wallet with EIP-6963 and lets you choose which one to use."
+ },
+ {
+  "t": 24.4,
+  "title": "Switch to GenLayer Studionet",
+  "text": "If the wallet is on another chain, a banner says so. One click switches or adds Studionet (chain 61999)."
+ },
+ {
+  "t": 33.2,
+  "title": "Put credit in the contract",
+  "text": "Every fee, price and deposit is paid from one credit balance. Open your wallet menu, then deposit some GEN."
+ },
+ {
+  "t": 57.8,
+  "title": "Find a licence",
+  "text": "The registry lists every licence. Open one to read its tiers, prices, deposits and banned uses."
+ },
+ {
+  "t": 75.3,
+  "title": "Ask for a ruling",
+  "text": "Describe the use and the public page where the work will appear. Validators rule which tier covers it."
+ },
+ {
+  "t": 107.4,
+  "title": "Accept the offer, get a permit",
+  "text": "The cheapest tier that covers the whole use is offered. Accepting pays the price and locks a deposit behind your permit."
+ },
+ {
+  "t": 121.5,
+  "title": "Audit the page",
+  "text": "Anyone can ask validators to read the permit's page. This page advertises with the work, which the tier did not buy."
+ },
+ {
+  "t": 145.4,
+  "title": "Cure it: true up",
+  "text": "A flagged permit can be repaired. True up buys the dearer tier the page really needs, at a surcharge, and the flag is lifted."
+ },
+ {
+  "t": 160.1,
+  "title": "File your own licence",
+  "text": "On the Licensor desk, write the terms once: tiers, banned uses and a credit line. A model reviews them before they go live."
+ },
+ {
+  "t": 229.8,
+  "title": "Check the books, read the docs",
+  "text": "The ledger proves the contract owes exactly what it holds. The documentation covers every rule, verdict and method."
+ },
+ {
+  "t": 251.5,
+  "title": "That is Clearance",
+  "text": "Connect, get credit, ask for a ruling, buy a permit, audit the page, cure it. Every step lives on Studionet."
+ }
+]
