@@ -62,7 +62,7 @@ Edit `src/config.js` (`CONTRACT_ADDRESS`, links, network). If the contract chang
 
 ## Walkthrough video
 
-`public/demo/clearance-demo.mp4` (960x540, H.264, keyframe every second, index at the front of the file) with `chapters.json` and `poster.jpg`. The player (`src/components/VideoPlayer.jsx`) supports click or drag seeking, chapter buttons that play from that moment, speed, fullscreen and keyboard keys. To re-record it see `tools/record-demo/README.md`.
+`public/demo/clearance-demo.mp4` (960x540, H.264, keyframe every second, index at the front of the file) with `chapters.json` and `poster.jpg`. The player (`src/components/VideoPlayer.jsx`) downloads the whole file (about 6 MB) and plays it from memory, so seeking and chapters work even on hosts that ignore HTTP Range requests (without that, every jump restarts the video at 0:00). It supports click or drag seeking, chapter buttons that play from that moment, speed, fullscreen and keyboard keys. To re-record it see `tools/record-demo/README.md`.
 
 ## Design notes
 

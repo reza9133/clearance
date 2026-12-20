@@ -23,6 +23,48 @@ export default function VideoPlayer({ compact = false }) {
   const [muted, setMuted] = useState(false);
   const dragging = useRef(false);
   const wrap = useRef(null);
+  const [src, setSrc] = useState(null);      // object URL of the fully downloaded video
+  const [loadPct, setLoadPct] = useState(0);
+  const pending = useRef(null);              // seek/play requested before the video was ready
+  const videoUrl = `${base}demo/clearance-demo.mp4`;
+
+  // Many static hosts, CDNs and gateways do not answer HTTP Range requests, and then the browser cannot seek: every
+  // jump restarts the video at 0:00. The file is small (about 6 MB), so download it whole and play it from memory.
+  // Seeking then works the same on every host, including ones that ignore Range.
+  useEffect(() => {
+    let dead = false;
+    let url = null;
+    const ctl = new AbortController();
+    (async () => {
+      try {
+        const r = await fetch(videoUrl, { signal: ctl.signal });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const total = Number(r.headers.get("content-length")) || 0;
+        let blob;
+        if (r.body && total) {
+          const reader = r.body.getReader();
+          const parts = [];
+          let got = 0;
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            parts.push(value);
+            got += value.length;
+            if (!dead) setLoadPct(Math.min(100, Math.round((got / total) * 100)));
+          }
+          blob = new Blob(parts, { type: "video/mp4" });
+        } else {
+          blob = new Blob([await r.arrayBuffer()], { type: "video/mp4" });
+        }
+        if (dead) return;
+        url = URL.createObjectURL(blob);
+        setSrc(url);
+      } catch (e) {
+        if (!dead && e.name !== "AbortError") setSrc(videoUrl); // fall back to plain streaming
+      }
+    })();
+    return () => { dead = true; ctl.abort(); if (url) URL.revokeObjectURL(url); };
+  }, [videoUrl]);
 
   useEffect(() => {
     fetch(`${base}demo/chapters.json`).then((r) => (r.ok ? r.json() : [])).then(setChapters).catch(() => {});
@@ -31,19 +73,37 @@ export default function VideoPlayer({ compact = false }) {
   const seekTo = useCallback((t, play = true) => {
     const el = v.current;
     if (!el) return;
-    const d = el.duration || dur || 0;
-    el.currentTime = Math.min(Math.max(0, t), d ? d - 0.05 : t);
-    setCur(el.currentTime);
     setStarted(true);
+    const d = el.duration;
+    if (!src || !Number.isFinite(d) || d <= 0 || el.readyState < 1) {
+      // Not ready yet: remember the request and apply it as soon as the metadata is there.
+      pending.current = { t: Math.max(0, t), play };
+      setCur(Math.max(0, t));
+      return;
+    }
+    const target = Math.min(Math.max(0, t), d - 0.05);
+    try { el.currentTime = target; } catch { pending.current = { t: target, play }; }
+    setCur(target);
     if (play) el.play().catch(() => {});
-  }, [dur]);
+  }, [src]);
+
+  const applyPending = (el) => {
+    const p = pending.current;
+    if (!p) return;
+    pending.current = null;
+    const d = el.duration;
+    try { el.currentTime = Math.min(p.t, Number.isFinite(d) && d > 0 ? d - 0.05 : p.t); } catch { /* ignore */ }
+    setCur(el.currentTime);
+    if (p.play) el.play().catch(() => {});
+  };
 
   const toggle = useCallback(() => {
     const el = v.current;
     if (!el) return;
     setStarted(true);
+    if (!src) { pending.current = { t: pending.current?.t ?? 0, play: true }; return; }
     if (el.paused) el.play().catch(() => {}); else el.pause();
-  }, []);
+  }, [src]);
 
   const pointerSeek = (e) => {
     const r = seekRef.current.getBoundingClientRect();
@@ -79,12 +139,14 @@ export default function VideoPlayer({ compact = false }) {
       <div className="player" ref={wrap} tabIndex={0} onKeyDown={onKey} aria-label="Clearance video walkthrough">
         <video
           ref={v}
-          preload="metadata"
+          src={src || undefined}
+          preload="auto"
           playsInline
           poster={`${base}demo/poster.jpg`}
           muted={muted}
           onClick={toggle}
-          onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
+          onLoadedMetadata={(e) => { setDur(e.currentTarget.duration); e.currentTarget.playbackRate = rate; applyPending(e.currentTarget); }}
+          onCanPlay={(e) => applyPending(e.currentTarget)}
           onDurationChange={(e) => setDur(e.currentTarget.duration)}
           onTimeUpdate={(e) => { if (!dragging.current) setCur(e.currentTarget.currentTime); }}
           onProgress={(e) => {
@@ -95,9 +157,7 @@ export default function VideoPlayer({ compact = false }) {
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
-        >
-          <source src={`${base}demo/clearance-demo.mp4`} type="video/mp4" />
-        </video>
+        />
         {!started && !playing && (
           <button className="big" onClick={toggle} aria-label="Play the walkthrough"><span>▶</span></button>
         )}
@@ -126,6 +186,7 @@ export default function VideoPlayer({ compact = false }) {
             <button onClick={() => seekTo(cur - 10, playing)} aria-label="Back 10 seconds">⟲ 10</button>
             <button onClick={() => seekTo(cur + 10, playing)} aria-label="Forward 10 seconds">10 ⟳</button>
             <span>{fmt(cur)} / {fmt(dur)}</span>
+            {!src && <span style={{ opacity: .75 }}>Loading video… {loadPct}%</span>}
             <span style={{ opacity: .75 }}>{active >= 0 ? chapters[active].title : ""}</span>
             <span style={{ marginLeft: "auto" }} />
             <select value={rate} onChange={(e) => { const r = Number(e.target.value); setRate(r); if (v.current) v.current.playbackRate = r; }} aria-label="Speed">
